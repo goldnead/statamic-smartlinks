@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 (2026-11-30)
+
+### Added
+- `smartlinks.cp.limit` (default `2000`): the number of songs the Control Panel list shows. Before, the limit was fixed. When the list is cut, a warning is logged.
+
+### Changed
+- `smartlinks:clean` and `smartlinks:resolve` exit with `FAILURE` when a save is refused. `smartlinks:resolve` also fails when a resolver request fails with an HTTP error. Both print the failing songs.
+- `smartlinks:resolve` lists a link whose save was refused as `save_failed` in its table; it is not counted as added.
+- `smartlinks:clean` lists every song it changed, also outside verbose and dry-run mode, and ends with a count of the entries checked.
+- Accepting a suggestion in the Control Panel whose save is refused keeps the suggestion open and shows an error.
+- `Smartlinks::appendLinks()` returns `bool` (whether the entry was saved) instead of `void`.
+
+### Fixed
+- A resolver exception is logged with the entry ID and the exception class.
+- A list with an exact duplicate row keeps the dead-link check history of that URL.
+
+### Upgrading
+Minor, not patch: the `FAILURE` exit code is new for `smartlinks:clean` and `smartlinks:resolve`, so cron jobs that check exit codes will see failures they did not see before, including HTTP errors from resolvers. The new config key is `cp.limit`. No migration. The Control-Panel bundle is unchanged; only the `save_failed` language line was added.
+
 ## 0.2.2 (2026-11-17)
 
 ### Changed
